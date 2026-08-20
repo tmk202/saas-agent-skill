@@ -1,0 +1,71 @@
+{
+  "project_id": "SAAS-2026-001",
+  "current_stage": 1,
+  "pain": {
+    "approved": false,
+    "selected_pain_id": null,
+    "icp": null
+  },
+  "workflow": {
+    "approved": false,
+    "primary_workflow": null,
+    "measurable_outcome": null
+  },
+  "market": {
+    "approved": false,
+    "country": null,
+    "language": null
+  },
+  "competition": {
+    "approved": false,
+    "verdict": null,
+    "product_competition_score": null,
+    "auction_pressure_score": null,
+    "cpm_forecast": null,
+    "cpc_forecast": null,
+    "cac_forecast": null,
+    "source_coverage": null,
+    "conditions": []
+  },
+  "solution": {
+    "approved": false,
+    "solution_id": null,
+    "mvp_scope": null,
+    "technical_feasibility": "NOT_VERIFIED"
+  },
+  "demand_validation": {
+    "approved": false,
+    "decision": null,
+    "hostname": null,
+    "experiment_id": null
+  },
+  "mvp": {
+    "approved": false,
+    "production_deployed": false,
+    "hostname": null,
+    "build_version": null
+  },
+  "deployment": {
+    "hostname": null,
+    "deployed": false,
+    "deployment_id": null,
+    "commit": null,
+    "migration_version": null,
+    "smoke_test": "NOT_VERIFIED",
+    "rollback_target": null,
+    "human_review": "PENDING"
+  },
+  "growth": {
+    "approved": false,
+    "forecast_vs_actual": null
+  },
+  "retention": {
+    "approved": false,
+    "activation_rate": null,
+    "retention_summary": null
+  },
+  "scale": {
+    "approved": false,
+    "decision": null
+  }
+}

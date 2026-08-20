@@ -1,0 +1,19 @@
+{
+  "umbrella_domain": "botslave.com",
+  "providers": {
+    "dns": null,
+    "deploy": null,
+    "database": null,
+    "auth": null,
+    "billing": null,
+    "email": null,
+    "analytics": null,
+    "error_tracking": null,
+    "secret_store": null
+  },
+  "shared_services": {
+    "observability": true,
+    "deployment_registry": true,
+    "portfolio_learning": true
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SaaS Agent Project State v1.3",
+  "type": "object",
+  "required": [
+    "project_id",
+    "current_stage",
+    "pain",
+    "workflow",
+    "market",
+    "competition",
+    "solution",
+    "demand_validation",
+    "mvp",
+    "growth",
+    "retention",
+    "scale",
+    "deployment"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "current_stage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "pain": {
+      "type": "object",
+      "required": [
+        "approved"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "selected_pain_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "required": [
+        "approved"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "primary_workflow": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurable_outcome": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "market": {
+      "type": "object",
+      "required": [
+        "approved"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "competition": {
+      "type": "object",
+      "required": [
+        "approved",
+        "verdict"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "verdict": {
+          "enum": [
+            "GO",
+            "CONDITIONAL_GO",
+            "NO_GO",
+            "RESEARCH_MORE",
+            null
+          ]
+        },
+        "product_competition_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "auction_pressure_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cpm_forecast": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "cpc_forecast": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "cac_forecast": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "source_coverage": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "solution": {
+      "type": "object",
+      "required": [
+        "approved"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "solution_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mvp_scope": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "technical_feasibility": {
+          "enum": [
+            "FEASIBLE",
+            "CONDITIONAL",
+            "BLOCKED",
+            "NOT_VERIFIED",
+            null
+          ]
+        }
+      }
+    },
+    "demand_validation": {
+      "type": "object",
+      "required": [
+        "approved",
+        "decision"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "decision": {
+          "enum": [
+            "BUILD",
+            "ITERATE",
+            "KILL",
+            null
+          ]
+        },
+        "hostname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "experiment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "mvp": {
+      "type": "object",
+      "required": [
+        "approved",
+        "production_deployed"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "production_deployed": {
+          "type": "boolean"
+        },
+        "hostname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "required": [
+        "hostname",
+        "deployed",
+        "smoke_test"
+      ],
+      "properties": {
+        "hostname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deployed": {
+          "type": "boolean"
+        },
+        "deployment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "migration_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "smoke_test": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_VERIFIED"
+          ]
+        },
+        "rollback_target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "human_review": {
+          "enum": [
+            "KEEP",
+            "FIX",
+            "ROLLBACK",
+            "PENDING",
+            null
+          ]
+        }
+      }
+    },
+    "growth": {
+      "type": "object",
+      "required": [
+        "approved"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "forecast_vs_actual": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "required": [
+        "approved"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "activation_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "retention_summary": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "scale": {
+      "type": "object",
+      "required": [
+        "approved",
+        "decision"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "decision": {
+          "enum": [
+            "SCALE",
+            "ITERATE",
+            "HOLD",
+            "KILL",
+            null
+          ]
+        }
+      }
+    }
+  }
+}

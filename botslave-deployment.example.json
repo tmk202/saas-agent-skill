@@ -1,0 +1,8 @@
+{
+  "umbrella_domain": "botslave.com",
+  "hostname_pattern": "{product_slug}.botslave.com",
+  "deployment_policy": "PRODUCTION_FIRST",
+  "staging_policy": "ONLY_WHEN_SAFETY_REQUIRES",
+  "auto_rollback_when_data_safe": true,
+  "require_observability_before_deploy": true
+}
